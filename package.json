@@ -1,0 +1,13 @@
+{
+  "name": "mozaika-hachkom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Схеми й уроки мозаїчного в'язання гачком",
+  "scripts": {
+    "start": "npx serve public"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

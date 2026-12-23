@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Мозаїка гачком</title>
+    <meta
+      name="description"
+      content="Каталог 275 схем для накладного мозаїчного в'язання гачком: українські орнаменти, геометричні узори, лиштви та картинки-квадрати, вісім інтерактивних уроків. Можна шукати й відбирати узори, міняти кольори ниток (є готові м'які пари), відкрити схему, розкласти узор на квадрат, прямокутник чи смужку, побачити приклад полотна, йти по ній ряд за рядом, перемикатися між схемами та намалювати власну; збережене видно на всіх пристроях. Crochet mosaic pattern book, chart viewer with row counter."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#accbe0" />
+    <meta property="og:title" content="Мозаїка гачком" />
+    <meta property="og:description" content="275 схем для мозаїчного в'язання, більшість за українськими мотивами, і вісім інтерактивних уроків." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="icons/og.png" />
+  </head>
+  <body>
+    <div id="list">
+      <header>
+        <canvas id="hero"></canvas>
+        <div class="w">
+          <h1>Мозаїка гачком</h1>
+          <p>275 схем, більшість за українськими мотивами. Обирай, вчися й в'яжи ряд за рядом.</p>
+        </div>
+      </header>
+      <main class="w">
+        <div class="tabs" id="tb">
+          <button data-v="all">Усі</button><button data-v="work">В роботі</button
+          ><button data-v="fav">Обрані</button><button data-v="mine">Мої</button>
+        </div>
+        <div class="acts">
+          <button class="b go" id="lb">Навчання</button><button class="b" id="nw">Намалювати свою</button
+          ><button class="b" id="hp">Довідка</button><button class="b" id="dv2">Мої пристрої</button>
+        </div>
+        <p id="sy" role="status" hidden></p>
+        <div class="bar">
+          <input type="search" id="q" placeholder="Пошук: овечка, зірка…" aria-label="Пошук" /><select
+            id="cat"
+            aria-label="Розділ"
+          ></select
+          ><label class="c"><input type="color" id="cd" value="#12263f" />Темна нитка</label
+          ><label class="c"><input type="color" id="cl" value="#f2f0e4" />Світла нитка</label>
+        </div>
+        <div class="pal">
+          <span>Готові пари ниток</span>
+          <div id="pa"></div>
+        </div>
+        <div id="g"></div>
+        <p id="none" hidden></p>
+      </main>
+    </div>
+    <div id="one" class="w" hidden>
+      <div class="top">
+        <button class="b" id="bk">До каталогу</button
+        ><button class="b fav" id="fv" aria-pressed="false">В обрані</button
+        ><button class="b" id="ed">Змінити під себе</button>
+      </div>
+      <div class="top sw">
+        <button class="b" id="pp">‹ Попередня</button><button class="b" id="np">Наступна ›</button
+        ><button class="b" id="zo" aria-label="Зменшити схему">−</button
+        ><button class="b" id="zi" aria-label="Збільшити схему">+</button>
+      </div>
+      <h2 id="t"></h2>
+      <div class="tabs" id="fo" role="group" aria-label="Форма виробу">
+        <button data-m="">Рапорт</button><button data-m="k">Квадрат</button
+        ><button data-m="r">Прямокутник</button><button data-m="s">Смужка</button>
+      </div>
+      <div id="fs" hidden>
+        <label>Ширина, петель<input id="fw" type="number" inputmode="numeric" /></label
+        ><label>Висота, рядів<input id="fh" type="number" inputmode="numeric" step="2" /></label
+        ><button class="b" id="fr">Рамка</button
+        ><button class="b" id="fi" style="grid-column: 1/-1">Підігнати під цілі повтори</button>
+      </div>
+      <p id="inf" style="margin: 6px 0 0"></p>
+      <figure id="fg">
+        <button id="sb" aria-label="Відкрити приклад полотна більшим"><canvas id="sw"></canvas></button>
+        <figcaption>Приклад полотна. Натисни, щоб побачити більшим.</figcaption>
+      </figure>
+      <div class="cols">
+        <div>
+          <div class="scroll" id="sc"><canvas id="ch"></canvas></div>
+        </div>
+        <div>
+          <div class="now">
+            <strong id="rn"></strong>
+            <p id="rt"></p>
+            <div class="nav">
+              <button class="b" id="pr">Назад</button><button class="b go" id="nx">Наступний ряд</button>
+            </div>
+          </div>
+          <button class="b" id="h2" style="width: 100%; margin-top: 12px">Що таке СБН, СН і Х?</button>
+          <ul>
+            <li>Порожня клітинка: СБН за задню півпетлю.</li>
+            <li>
+              Х: СН за вільну передню півпетлю стовпчика двома рядами нижче. Одну петлю попереднього ряду за
+              ним пропусти.
+            </li>
+            <li>В'яжи тільки з лицьового боку, справа наліво, знизу вгору. Нитку в кінці ряду відріж.</li>
+            <li>Плюс по боках: крайова петля, СБН за обидві півпетлі. У ширину узору не входить.</li>
+            <li>
+              Овали внизу: ланцюжок із повітряних петель (ПП). Останній овал справа, за краєм, це петля для
+              підйому.
+            </li>
+            <li id="st"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div id="dv" class="w" hidden>
+      <div class="top"><button class="b" id="db">Назад</button></div>
+      <h2>Довідка</h2>
+      <h3>Скорочення</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Коротко</th>
+            <th>Повністю</th>
+            <th>Англійською (США / Британія)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>СБН</th>
+            <td>стовпчик без накиду</td>
+            <td>sc / dc</td>
+          </tr>
+          <tr>
+            <th>СН</th>
+            <td>стовпчик з накидом</td>
+            <td>dc / tr</td>
+          </tr>
+          <tr>
+            <th>ПП</th>
+            <td>повітряна петля</td>
+            <td>ch / ch</td>
+          </tr>
+          <tr>
+            <th>ЗС</th>
+            <td>з'єднувальний стовпчик</td>
+            <td>sl st / ss</td>
+          </tr>
+          <tr>
+            <th>ЗП</th>
+            <td>задня півпетля</td>
+            <td>BLO</td>
+          </tr>
+          <tr>
+            <th>ПрП</th>
+            <td>передня півпетля</td>
+            <td>FLO</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        У британських описах ті самі слова означають інші стовпчики: їхній dc це наш СБН. Тому спершу перевір,
+        чия термінологія в описі.
+      </p>
+      <h3>Слова й знаки на схемах</h3>
+      <dl>
+        <dt>Х на схемі</dt>
+        <dd>СН за передню півпетлю стовпчика двома рядами нижче, у тому самому стовпці схеми.</dd>
+        <dt>Порожня клітинка</dt>
+        <dd>СБН за задню півпетлю, хоч якого кольору клітинка.</dd>
+        <dt>Рапорт</dt>
+        <dd>частина узору, яка повторюється. Наприклад, рапорт 12 і 10 повторів: 120 петель.</dd>
+        <dt>Крайові петлі</dt>
+        <dd>
+          перша й остання петля ряду, на схемі це стовпці з плюсами по боках. В'яжи їх СБН за обидві півпетлі.
+        </dd>
+        <dt>Овали внизу схеми</dt>
+        <dd>
+          ланцюжок із повітряних петель, з якого починається робота. Зайвий овал справа: петля для підйому.
+        </dd>
+        <dt>П1 і П2</dt>
+        <dd>два підготовчі ряди СБН перед узором, що повторюється: темний і світлий. Їх в'яжуть один раз.</dd>
+        <dt>Ряд</dt>
+        <dd>один прохід однією ниткою справа наліво. Непарні ряди темні, парні світлі.</dd>
+        <dt>Накид</dt>
+        <dd>нитка, перекинута через гачок перед тим, як вводити його в петлю.</dd>
+        <dt>Щільність</dt>
+        <dd>скільки петель і рядів у 10 см. Від неї залежить розмір виробу.</dd>
+      </dl>
+      <h3>Дві півпетлі: передня й задня</h3>
+      <p>
+        Зверху кожен стовпчик має «кіску» з двох ниток. Ближча до тебе це передня півпетля, дальша це задня.
+      </p>
+      <svg
+        viewBox="0 0 340 150"
+        role="img"
+        aria-label="Верх стовпчика: ближча до тебе півпетля передня, дальша задня"
+      >
+        <g fill="none" stroke-width="9" stroke-linecap="round">
+          <path d="M20 58q25-26 50 0t50 0 50 0 50 0" stroke="var(--dk)" />
+          <path d="M20 84q25 26 50 0t50 0 50 0 50 0" stroke="#b88290" />
+        </g>
+        <g fill="var(--ink)" font-size="15" font-weight="600">
+          <text x="236" y="58">задня: СБН</text>
+          <text x="236" y="94">передня: СН</text>
+          <text x="20" y="22" font-weight="400">далі від тебе</text>
+          <text x="20" y="136" font-weight="400">ближче до тебе</text>
+        </g>
+      </svg>
+      <p>
+        СБН в'яжемо за задню, тому передня лишається вільною. Саме за неї через два ряди зачепиться довгий СН.
+      </p>
+      <h3>Чому виходить малюнок</h3>
+      <p>
+        У ряду завжди одна нитка, кольори всередині ряду не міняються. Довгий стовпчик спускається на два ряди
+        вниз, до ряду свого кольору, і закриває собою чужий колір між ними.
+      </p>
+      <svg
+        viewBox="0 0 340 190"
+        role="img"
+        aria-label="Зліва схема з хрестиком, справа в'язання: довгий стовпчик ряду 3 накриває ряд 2"
+      >
+        <rect x="6" y="40" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="32" y="40" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="58" y="40" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="84" y="40" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="110" y="40" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="6" y="66" width="26" height="26" fill="#f2f0e4" stroke="#999" />
+        <rect x="32" y="66" width="26" height="26" fill="#f2f0e4" stroke="#999" />
+        <rect x="58" y="66" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="84" y="66" width="26" height="26" fill="#f2f0e4" stroke="#999" />
+        <rect x="110" y="66" width="26" height="26" fill="#f2f0e4" stroke="#999" />
+        <rect x="6" y="92" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="32" y="92" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="58" y="92" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="84" y="92" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <rect x="110" y="92" width="26" height="26" fill="#5a7d9d" stroke="#999" />
+        <path d="M65 47l12 12m0-12l-12 12" stroke="#fff" stroke-width="3" />
+        <text x="142" y="58" font-size="14" fill="var(--ink)">3</text>
+        <text x="142" y="84" font-size="14" fill="var(--ink)">2</text>
+        <text x="142" y="110" font-size="14" fill="var(--ink)">1</text>
+        <rect x="191" y="41" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="217" y="41" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="269" y="41" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="295" y="41" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="191" y="67" width="24" height="24" rx="8" fill="#f2f0e4" stroke="#999" />
+        <rect x="217" y="67" width="24" height="24" rx="8" fill="#f2f0e4" stroke="#999" />
+        <rect x="269" y="67" width="24" height="24" rx="8" fill="#f2f0e4" stroke="#999" />
+        <rect x="295" y="67" width="24" height="24" rx="8" fill="#f2f0e4" stroke="#999" />
+        <rect x="191" y="93" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="217" y="93" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="243" y="93" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="269" y="93" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect x="295" y="93" width="24" height="24" rx="8" fill="#5a7d9d" stroke="#999" />
+        <rect
+          x="242"
+          y="41"
+          width="26"
+          height="60"
+          rx="10"
+          fill="#5a7d9d"
+          stroke="#b88290"
+          stroke-width="3"
+        />
+        <g font-size="15" font-weight="600" fill="var(--ink)">
+          <text x="6" y="26">На схемі</text>
+          <text x="190" y="26">У виробі</text>
+          <text x="6" y="146" font-weight="400">Х у ряду 3: довгий СН</text>
+          <text x="6" y="168" font-weight="400">входить у ряд 1 і накриває ряд 2.</text>
+        </g>
+      </svg>
+      <p>Через це два Х ніколи не стоять один над одним у сусідніх рядах.</p>
+      <h3>Як в'язати СБН за задню півпетлю</h3>
+      <ol>
+        <li>Введи гачок лише під дальшу нитку кіски.</li>
+        <li>Підхопи робочу нитку й протягни: на гачку 2 петлі.</li>
+        <li>Підхопи нитку ще раз і протягни крізь обидві.</li>
+      </ol>
+      <h3>Як в'язати Х, довгий СН</h3>
+      <ol>
+        <li>Зроби накид.</li>
+        <li>Знайди той самий стовпець двома рядами нижче. Введи гачок під вільну передню півпетлю.</li>
+        <li>Підхопи нитку й витягни петлю до висоти свого ряду, не стягуй.</li>
+        <li>Двічі підхопи нитку й протягни її крізь 2 петлі.</li>
+        <li>
+          Пропусти одну петлю попереднього ряду: вона лишилася за довгим стовпчиком. Далі в'яжи в наступну.
+        </li>
+      </ol>
+      <h3>Як почати квадрат 45 × 45</h3>
+      <ol>
+        <li>Темною ниткою набери 47 ПП і ще 1 для підйому.</li>
+        <li>Ряд 1: 47 СБН, починаючи з другої петлі від гачка. Відріж нитку.</li>
+        <li>
+          Не перевертай. Приєднай світлу нитку справа. Ряд 2: крайова, 45 СБН за задню півпетлю, крайова.
+        </li>
+        <li>Ряд 3: знову темна нитка справа. З'являються перші Х.</li>
+        <li>Далі чергуй темний і світлий ряди до ряду 45.</li>
+      </ol>
+      <h3>Якщо щось не так</h3>
+      <dl>
+        <dt>Полотно стягується</dt>
+        <dd>Витягуй петлю довгого СН вище або візьми гачок на пів розміру більший.</dd>
+        <dt>Петель стало більше</dt>
+        <dd>Найчастіше після Х не пропущено петлю попереднього ряду. Рахуй петлі в кінці кожного ряду.</dd>
+        <dt>Петель стало менше</dt>
+        <dd>Перевір, чи не загубилася крайова петля на початку або в кінці.</dd>
+        <dt>Малюнок зсунувся</dt>
+        <dd>Х має стояти точно над стовпчиком свого кольору двома рядами нижче.</dd>
+        <dt>Нема за що зачепити Х</dt>
+        <dd>Два ряди тому СБН був зв'язаний за обидві півпетлі або за передню, а треба за задню.</dd>
+      </dl>
+      <h3>Чи підійде схема з інтернету</h3>
+      <dl>
+        <dt>Підходить одразу</dt>
+        <dd>
+          Під схемою написано mosaic, overlay або «накладна», ряди йдуть через один темний і світлий, а в
+          клітинках є Х, d або dc.
+        </dd>
+        <dt>В'яжеться інакше</dt>
+        <dd>
+          Номери рядів ідуть по діагоналях від центру. Це теж мозаїка, але колом від середини, з кутами.
+        </dd>
+        <dt>Не підходить напряму</dt>
+        <dd>
+          Жакард спицями, вишивка хрестиком, філейне в'язання та схеми з великими суцільними плямами кількох
+          кольорів. Малюнок треба переробляти: у мозаїці кожен ряд має лише одну нитку.
+        </dd>
+        <dt>Швидка перевірка</dt>
+        <dd>
+          Подивись на сусідні ряди. Якщо Х стоять один над одним у двох рядах поспіль, це не накладна мозаїка
+          або в схемі помилка.
+        </dd>
+      </dl>
+      <h3>Нитки</h3>
+      <p>
+        Бери два кольори однакової товщини й складу. Контраст легко перевірити: сфотографуй клубки й зроби
+        фото чорно-білим. Якщо вони майже однаково сірі, малюнок буде погано видно.
+      </p>
+    </div>
+    <div id="ln" class="w" hidden></div>
+    <dialog id="pd" aria-label="Мої пристрої">
+      <div class="in">
+        <h2>Мої пристрої</h2>
+        <div id="pi">
+          <p>Тут усе вже спільне: відкрий цю сторінку на іншому пристрої з тим самим акаунтом Claude.</p>
+        </div>
+        <div id="pc">
+          <p>
+            Обране, номери рядів, власні схеми, кольори й уроки можна бачити і на планшеті, і на комп'ютері.
+          </p>
+          <div id="p1">
+            <button class="b go" id="pm">Створити код</button>
+            <p>Уже маєш код з іншого пристрою?</p>
+            <div class="pr">
+              <input
+                id="pv2"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="xxxx-xxxx-xxxx-xxxx"
+                aria-label="Код з іншого пристрою"
+              /><button class="b" id="pj">Підключити</button>
+            </div>
+          </div>
+          <div id="p2">
+            <p>Код твоїх даних. Тримай його в таємниці: хто має код, той бачить і змінює ці дані.</p>
+            <p class="kod" id="pk"></p>
+            <div class="pr">
+              <button class="b" id="py">Скопіювати</button><button class="b" id="pu">Відключити</button>
+            </div>
+          </div>
+        </div>
+        <div id="pf">
+          <h3>Перенести файлом</h3>
+          <div class="pr">
+            <button class="b" id="pe">Зберегти у файл</button
+            ><label class="b fl"
+              >Взяти з файлу<input type="file" id="pl" accept=".json,application/json"
+            /></label>
+          </div>
+        </div>
+        <p id="pn" role="status"></p>
+        <button class="b" id="px">Закрити</button>
+      </div>
+    </dialog>
+    <dialog id="dg" aria-label="Приклад полотна">
+      <div class="in">
+        <div style="display: flex; gap: 10px">
+          <button class="b" id="dc">Закрити</button><button class="b" id="dz">Зблизька</button>
+        </div>
+        <div class="ov"><canvas id="bg" class="ft"></canvas></div>
+      </div>
+    </dialog>
+    <div id="mk" class="w" hidden>
+      <div class="top"><button class="b" id="mb">До каталогу</button></div>
+      <h2>Своя схема</h2>
+      <p style="margin: 0">
+        Малюй пальцем або мишкою. Одна клітинка дорівнює одній петлі. Якщо якусь деталь неможливо вив'язати,
+        застосунок сам підправить сусідні клітинки.
+      </p>
+      <div class="f">
+        <label class="x">Назва<input id="mn" maxlength="40" /></label
+        ><label class="x"
+          >Вид<select id="mt">
+            <option value="pic">Малюнок із рамкою</option>
+            <option value="rep">Узор, що повторюється</option>
+            <option value="bor">Бордюр</option>
+          </select></label
+        >
+        <div class="x tl" id="mf" style="margin: 0">
+          <button class="b" data-s="45,45">Квадрат</button
+          ><button class="b" data-s="45,67">Прямокутник</button
+          ><button class="b" data-s="91,25">Смужка</button>
+        </div>
+        <label>Петель у ширину<input id="mw" type="number" min="4" max="121" inputmode="numeric" /></label
+        ><label>Рядів у висоту<input id="mh" type="number" min="5" max="121" inputmode="numeric" /></label>
+      </div>
+      <div class="tl" id="tl">
+        <button class="b" data-t="1">Темний</button><button class="b" data-t="0">Світлий</button
+        ><button class="b" data-t="m">Рухати</button
+        ><button class="b" id="mi" aria-pressed="false">Дзеркало</button
+        ><button class="b" id="un">Скасувати</button><button class="b" id="cl0">Очистити</button
+        ><button class="b" id="mo" aria-label="Зменшити">−</button
+        ><button class="b" id="mz" aria-label="Збільшити">+</button>
+      </div>
+      <div class="scroll" id="ms0"><canvas id="mc" style="display: block"></canvas></div>
+      <canvas id="pv"></canvas>
+      <p id="ms" role="status"></p>
+      <div class="tl">
+        <button class="b go" id="sv">Зберегти й відкрити схему</button
+        ><button class="b" id="dl">Видалити</button>
+      </div>
+    </div>
+    <script src="js/patterns.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+    </script>
+  </body>
+</html>
